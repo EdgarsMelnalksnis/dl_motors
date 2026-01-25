@@ -30,6 +30,30 @@
         .social-ig{
             background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
         }
+
+        /* --- Hero styling to match the mockup --- */
+        .hero-bg{
+            background-size: cover;
+            background-position: right center;
+            filter: saturate(1.05) contrast(1.02);
+            transform: scale(1.02);
+        }
+        .hero-overlay{
+            /* left-to-right white haze so text stays readable, car stays visible */
+            background:
+                radial-gradient(1200px 520px at 26% 38%, rgba(255,255,255,.92) 0%, rgba(255,255,255,.70) 45%, rgba(255,255,255,.25) 70%, rgba(255,255,255,0) 100%),
+                linear-gradient(90deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.62) 42%, rgba(255,255,255,.18) 70%, rgba(255,255,255,.0) 100%);
+        }
+        .hero-noise{
+            pointer-events:none;
+            opacity:.35;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="260" height="260" filter="url(%23n)" opacity=".35"/></svg>');
+            mix-blend-mode: soft-light;
+        }
+        .hero-inner{ min-height: 520px; }
+        @media (min-width: 1024px){
+            .hero-inner{ min-height: 560px; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 scroll-smooth">
@@ -56,31 +80,43 @@
         </div>
     </header>
     <main id="top">
-        <section class="relative pt-12 pb-24 lg:pt-20 lg:pb-40 overflow-hidden">
+        <section class="relative overflow-hidden">
             <!-- Hero background image -->
             <div class="absolute inset-0 -z-10">
                 <div class="hero-bg absolute inset-0" style="background-image:url('./images/hero-bg-audi.jpg');"></div>
-                <div class="hero-whiten absolute inset-0"></div>
+                <div class="hero-overlay absolute inset-0"></div>
+                <div class="hero-noise absolute inset-0"></div>
             </div>
             <div class="container mx-auto px-6 relative z-10">
-                <div class="max-w-4xl mx-auto text-center">
-                    <span class="inline-block px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-bold tracking-wide mb-6 uppercase">
-                        DL Motors • Rīga
-                    </span>
-                    <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 tracking-tight">
-                        Labs serviss <span class="text-blue-600 italic">Tavam auto</span>
-                    </h1>
-                    <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-                        Specializējamies VAG grupas (AUDI, VW, SKODA, SEAT) auto remontā. 
-                        Ātri, korekti un ar skaidru komunikāciju.
-                    </p>
-                    <div class="flex flex-col sm:flex-row justify-center gap-4">
-                        <a href="tel:+37120005277" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-blue-200 hover:scale-105 transition flex items-center justify-center gap-3">
-                            <i class="fas fa-phone-alt"></i> Zvanīt tagad
-                        </a>
-                        <a href="#gallery" class="bg-white border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition flex items-center justify-center">
-                            Apskatīt darbnīcu
-                        </a>
+                <div class="hero-inner flex items-center py-14 lg:py-20">
+                    <div class="max-w-xl">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50/80 text-blue-700 rounded-full text-sm font-bold tracking-wide mb-6 uppercase border border-blue-100/60">
+                            DL Motors • Rīga
+                        </span>
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 mb-6 tracking-tight leading-[1.05]">
+                            Labs serviss <span class="text-blue-600 italic">Tavam auto</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed">
+                            Specializējamies VAG grupas (AUDI, VW, SKODA, SEAT) auto remontā.
+                            Ātri, korekti un ar skaidru komunikāciju.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="tel:+37120005277" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl shadow-blue-200 hover:scale-[1.02] transition flex items-center justify-center gap-3">
+                                <i class="fas fa-phone-alt"></i> Zvanīt tagad
+                            </a>
+                            <a href="#gallery" class="bg-white/90 border border-slate-200 text-slate-800 px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-slate-200/60 hover:bg-white transition flex items-center justify-center gap-3">
+                                <i class="fas fa-warehouse"></i> Apskatīt darbnīcu
+                            </a>
+                        </div>
+
+                        <!-- Bullet list (present in mockup) -->
+                        <ul class="mt-8 space-y-3 text-slate-700">
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-blue-600"></i> Ātra un profesionāla diagnostika</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-blue-600"></i> Kvalitatīvs remonts</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-blue-600"></i> Godīgas cenas</li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-blue-600"></i> Modernas iekārtas</li>
+                        </ul>
                     </div>
                 </div>
             </div>
